@@ -9,6 +9,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
@@ -42,6 +43,7 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
     private JFileChooser fc;
     private File inFSMFile, inAbsClassFile;
     private HashMap<String, String> memberTypeTable;
+    private HashSet<String> typenameTable;
     private ArrayList<String> stateNames, expressionList;
     private String outFilename;
 
@@ -55,6 +57,7 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
         memberTypeTable = new HashMap<>();
         stateNames = new ArrayList<>();
         expressionList = new ArrayList<>();
+        typenameTable = new HashSet<>();
     }
 
     /**
@@ -278,8 +281,28 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
                         } else // data member name : typename
                         {
                             int colonPos = valueAttr.indexOf(":");
-                            String memberName = valueAttr.substring(0, colonPos);
-                            String typeName = valueAttr.substring(colonPos + 1);
+                            String memberName, typeName="none", initialValue="none";
+                            if(colonPos > -1)
+                            {
+                                memberName = valueAttr.substring(0, colonPos);
+                                int equalsPos = valueAttr.indexOf("=");
+                                if(equalsPos > -1)
+                                {
+                                    initialValue = valueAttr.substring(equalsPos+1);
+                                    typeName = valueAttr.substring(colonPos + 1, equalsPos);
+                                }
+                                else
+                                {
+                                    typeName = valueAttr.substring(colonPos + 1);
+                                }  
+                                typeName = typeName.trim();
+                                typenameTable.add(typeName);
+                            }
+                            else
+                            {
+                                 memberName = valueAttr;
+                            }
+                            
                             memberTypeTable.put(memberName, typeName);
                             this.taActionLog.append("class member name= "+memberName + "  type= "+typeName+"\n");
                             System.out.printf("  class member name=%s type=%s\n", memberName, typeName);
@@ -338,7 +361,7 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
                     //String edgeAttr = element.getAttribute("edge");
                     
                     boolean isEdgeLabel = styleAttr.indexOf("edgeLabel") >= 0;
-                    //System.err.println("style="+styleAttr + " *** isEdgeLabel="+isEdgeLabel);
+                    System.err.println("style="+styleAttr + " *** isEdgeLabel="+isEdgeLabel);
                     
 
                     if (!isVertex && !isEdgeLabel)
@@ -413,7 +436,12 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
             writer.write("  class_file: " + inAbsClassFile.getCanonicalPath() +"\n");      
             writer.write("  state_machine_file: " + inFSMFile.getCanonicalPath() +"\n");
             writer.write("\n#Types\n");
-            writer.write("enum boolean {false, true}\n");
+            //writer.write("enum boolean {false, true}\n");
+            for(String typename : typenameTable)
+            {
+                writer.write("type " + typename+"\n");
+            }
+            
             writer.write("\n#States\n");
             for(String state : stateNames)
             {
