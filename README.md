@@ -1,11 +1,11 @@
 # Gen_CWPDictionary
 This app create a CWP Dictionary from an abstract class diagram and a finite state model.
 
-This eas developed using Java 23 and so by default the version installed should be that. It's possble to compile it for earlier versions if needed.
+This was developed using Java 23 and so by default the version installed should be that. It's possble to compile it for earlier versions if needed.
 
 The current version of this application expects the input files were created with draw_io and it's xml drawing file schema. An update for the Visual Paradigm UML Modeler is in work.
 
-To run it on Windows, the 2 files needed ar in the 'dist' folder. Double click the 'GenCWPDict.bat' file - that in turn runs the actual program, contained in GenCWP_Dictionary.jar.
+To run it on Windows, the 2 files needed are in the 'dist' folder. Double click the 'GenCWPDict.bat' file - that in turn runs the actual program, contained in GenCWP_Dictionary.jar.
 
 The program expects 2 input files - an abstract class diagram and a finite state machine diagram. The path to each file can be selected by using the 'Browse' button next to the text field for each file. Once both of these have been selected, the default location and name for the to-be-generated dictionary file will be generated - the same directory as the class diagram and a file name of 'CWP_Dictionary.txt'. Adjust the path and file name as needed.
 
