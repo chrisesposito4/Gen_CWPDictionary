@@ -112,7 +112,7 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel4.setText("Output");
 
-        jLabel5.setText("State File:");
+        jLabel5.setText("Dictionary File:");
 
         btnGenStateFile.setText("Generate");
         btnGenStateFile.setMargin(new java.awt.Insets(2, 11, 3, 11));
@@ -395,7 +395,7 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
             if (choice == JOptionPane.YES_OPTION)
             {
                 // If the user chose 'Yes', show a message indicating that changes are saved
-               this.taActionLog.append("\nWriting state machine file\n");
+               this.taActionLog.append("\nWriting dictionary file\n");
             } else if (choice == JOptionPane.NO_OPTION)
             {
                 // If the user chose 'No', show a message indicating that changes are not saved
@@ -406,9 +406,13 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
         try
         {
             FileWriter writer = new FileWriter(outFile);
+            
             LocalDateTime currentDateTime = LocalDateTime.now();
-            writer.write("V2.0 " + currentDateTime.toString() +"\n");
-            writer.write("#Types\n");
+            writer.write("#Info\n");
+            writer.write("  created: "+ currentDateTime.toString() +"\n");
+            writer.write("  class_file: " + inAbsClassFile.getCanonicalPath() +"\n");      
+            writer.write("  state_machine_file: " + inFSMFile.getCanonicalPath() +"\n");
+            writer.write("\n#Types\n");
             writer.write("enum boolean {false, true}\n");
             writer.write("\n#States\n");
             for(String state : stateNames)
@@ -432,7 +436,7 @@ public class ChooseInputFilesFrame extends javax.swing.JFrame
             
            
             writer.close();
-            this.taActionLog.append("\n state file written\n");
+            this.taActionLog.append("\n dictionary file written\n");
              
         } catch (IOException ex)
         {
